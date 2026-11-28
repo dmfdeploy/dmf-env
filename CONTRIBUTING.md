@@ -90,6 +90,12 @@ scripts/check.sh tests
 
 To run one test script, use `bash tests/<name>.sh`.
 
+Run `ruff check .` to check the function rules. For the policy, see
+[CODE-PRINCIPLES](https://github.com/dmfdeploy/dmfdeploy/blob/main/docs/CODE-PRINCIPLES.md).
+A required check fails a PR that raises the number of `# noqa` marks for those
+rules. If you don't have ruff, run `pipx run --spec ruff==0.17.6 ruff check .`,
+as CI does.
+
 ### What the checks don't cover
 
 A local pass doesn't mean the platform works. Plan for these gaps:
