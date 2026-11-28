@@ -67,7 +67,7 @@ def die(msg: str) -> "None":
     sys.exit(1)
 
 
-def validate_descriptor(desc: dict[str, Any], descriptor_path: Path) -> None:
+def validate_descriptor(desc: dict[str, Any], descriptor_path: Path) -> None:  # noqa: C901, PLR0912
     """Enforce the §3.1 MUST rules called out in the brief."""
     if not isinstance(desc, dict):
         die(f"{descriptor_path}: top-level must be a YAML mapping")

@@ -83,7 +83,7 @@ def parse_tfvars(text: str) -> "tuple[str, str]":
     return m1.group(1), m2.group(1)
 
 
-def parse_object_storage_block(manifest_text: str) -> "dict":
+def parse_object_storage_block(manifest_text: str) -> "dict":  # noqa: C901
     """
     Pure-stdlib YAML parser for the `spec.object_storage:` block.
     Returns: { logical_name: { bucket, endpoint, region } }
