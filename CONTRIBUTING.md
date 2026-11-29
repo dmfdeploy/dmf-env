@@ -92,8 +92,12 @@ To run one test script, use `bash tests/<name>.sh`.
 
 Run `ruff check .` to check the function rules. For the policy, see
 [CODE-PRINCIPLES](https://github.com/dmfdeploy/dmfdeploy/blob/main/docs/CODE-PRINCIPLES.md).
-A required check fails a PR that raises the number of `# noqa` marks for those
-rules. If you don't have ruff, run `pipx run --spec ruff==0.17.6 ruff check .`,
+A required check fails a PR whose code breaks those rules more often than its
+base. Ruff does the counting, with every suppression comment ignored. Review
+still checks a PR that fixes one breach and adds another, a change to the ruff
+settings that hides a breach, and Python files that ruff doesn't read, such as
+`.pyw` files.
+If you don't have ruff, run `pipx run --spec ruff==0.17.6 ruff check .`,
 as CI does.
 
 ### What the checks don't cover
