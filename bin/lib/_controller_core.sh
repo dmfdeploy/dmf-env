@@ -37,7 +37,7 @@ dmf_check_controller_core() {
   fi
 
   local out core py
-  if ! out="$(ansible-playbook --version 2>&1)"; then
+  if ! out="$(ansible-playbook --version)"; then
     echo "ERROR: could not run ansible-playbook --version (is ansible-core installed on PATH?)." >&2
     return 1
   fi

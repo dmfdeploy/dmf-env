@@ -12,6 +12,7 @@
 #   E  a malformed pin file fails and names the file
 #   E2 blank or unterminated pin lines fail
 #   E3 a prerelease or development controller core fails and names the version
+#   E4 a warning on stderr before the version line does not break the check
 #   F  without a git checkout the record says "sha unknown" and still passes
 #   G  run-playbook.sh stops before the secret fetch when the check fails
 
@@ -33,6 +34,7 @@ mkdir -p "${FAKE_BIN}"
 cat > "${FAKE_BIN}/ansible-playbook" <<'FAKE'
 #!/usr/bin/env bash
 if [ "${1:-}" = "--version" ]; then
+  [ -z "${FAKE_WARN:-}" ] || echo "${FAKE_WARN}" >&2
   echo "ansible-playbook [core ${FAKE_CORE}]"
   echo "  config file = None"
   echo "  python version = 3.14.2 (main, Jan  1 2026, 00:00:00) [GCC 14.2.0] (/usr/bin/python3)"
@@ -130,6 +132,18 @@ for v in 2.22.0rc1 2.22.0.dev0 2.22.0b1; do
     fail "accepted or unnamed (rc=${RC}): ${v} -> ${OUT}"
   fi
 done
+
+echo "[E4] a warning on stderr before the version"
+check_warn() {
+  RC=0
+  OUT="$(PATH="${FAKE_BIN}:${PATH}" FAKE_CORE=2.22.0 FAKE_WARN="DeprecationWarning: example" dmf_check_controller_core "${INFRA}" 2>&1)" || RC=$?
+}
+check_warn
+if [ "${RC}" -eq 0 ] && printf '%s' "${OUT}" | grep -qF "controller: ansible-core 2.22.0,"; then
+  pass "reads the version from stdout"
+else
+  fail "rc=${RC} out=${OUT}"
+fi
 
 echo "[F] no git checkout"
 echo "ansible-core==2.22.0" > "${PIN_FILE}"
